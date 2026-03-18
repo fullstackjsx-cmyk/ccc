@@ -1,0 +1,55 @@
+---
+description: Estilos SCSS con metodología BEM para componentes
+globs: "**/*.component.{ts,html,scss}"
+alwaysApply: false
+---
+
+# Estilos de componentes: SCSS con BEM
+
+Usa **SCSS** con la metodología **BEM** (Block, Element, Modifier) en todos los componentes del proyecto.
+
+## Convenciones BEM
+
+- **Block**: El componente raíz (ej: `.card-quota`)
+- **Element**: Partes del bloque con `__` (ej: `.card-quota__title`)
+- **Modifier**: Variantes con `--` (ej: `.card-quota--highlighted`)
+
+## Ejemplos
+
+```scss
+// ✅ GOOD - BEM correcto
+.card-quota {
+  padding: 1rem;
+
+  &__title {
+    font-size: 1.25rem;
+  }
+
+  &__amount {
+    font-weight: bold;
+  }
+
+  &--highlighted {
+    background: var(--ion-color-primary-tint);
+  }
+}
+```
+
+```scss
+// ❌ BAD - Evitar selectores anidados sin BEM
+.card-quota {
+  .title { }      // Usar __title
+  .amount { }     // Usar __amount
+}
+```
+
+## En el HTML
+
+Usa las clases BEM en el template:
+
+```html
+<div class="card-quota card-quota--highlighted">
+  <h3 class="card-quota__title">Título</h3>
+  <span class="card-quota__amount">$100</span>
+</div>
+```
